@@ -5,3 +5,5 @@ pandas
 pyautogui
 mss
 python-xlib
+# Agent framework dependencies (see also requirements-agents.txt)
+websockets>=12.0
