@@ -1,0 +1,16 @@
+# Requirements for the NeuralOS autonomous agent framework (agents/)
+#
+# Core dependencies (always required)
+websockets>=12.0        # WebSocket client for neural-os.com
+pillow>=9.0             # Image handling (already in requirements.txt)
+numpy>=1.21             # Array operations (already in requirements.txt)
+
+# Optional: OCR for reading terminal output from rendered frames
+# Install pytesseract + the Tesseract binary to enable screen-text reading.
+# Ubuntu/Debian:  sudo apt-get install -y tesseract-ocr
+# macOS:          brew install tesseract
+# Windows:        https://github.com/UB-Mannheim/tesseract/wiki
+pytesseract>=0.3.10
+
+# Optional: LLM-driven autonomous planning (TaskAgent with openai_api_key)
+# openai>=1.0
