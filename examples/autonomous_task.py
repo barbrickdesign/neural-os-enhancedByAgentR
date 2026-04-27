@@ -86,8 +86,10 @@ def cli() -> None:
     )
     args = parser.parse_args()
 
-    if not args.api_key:
-        print("ERROR: OpenAI API key is required.  Set OPENAI_API_KEY or pass --api-key.")
+    if not args.api_key and not args.tasks:
+        # No scripted tasks file and no API key: LLM planning required for demo tasks
+        print("ERROR: An OpenAI API key is required for LLM-driven demo tasks.")
+        print("       Set OPENAI_API_KEY, pass --api-key, or supply --tasks <file>.")
         sys.exit(1)
 
     tasks: list[str] = []

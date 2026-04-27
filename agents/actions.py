@@ -116,12 +116,28 @@ def press_key(key: str, x: int = 256, y: int = 192) -> List[Action]:
 # Mouse helpers
 # ──────────────────────────────────────────────────────────────────────────────
 
-def move_to(x: int, y: int, steps: int = 1) -> List[Action]:
+def move_to(
+    x: int,
+    y: int,
+    steps: int = 1,
+    start_x: int = 0,
+    start_y: int = 0,
+) -> List[Action]:
     """
-    Smoothly move the cursor to *(x, y)*.
+    Smoothly move the cursor from *(start_x, start_y)* to *(x, y)*.
 
     *steps* controls how many intermediate frames are generated.  Use
     ``steps=1`` for instant teleportation.
+
+    Parameters
+    ----------
+    x, y : int
+        Destination coordinates.
+    steps : int
+        Number of animation frames.
+    start_x, start_y : int
+        Starting cursor position.  Pass the agent's ``_current_x`` /
+        ``_current_y`` for smooth motion.
     """
     if steps <= 1:
         return [Action(x=x, y=y, delay=0.05)]
@@ -130,8 +146,8 @@ def move_to(x: int, y: int, steps: int = 1) -> List[Action]:
     for i in range(1, steps + 1):
         frac = i / steps
         actions.append(Action(
-            x=int(round(x * frac)),
-            y=int(round(y * frac)),
+            x=int(round(start_x + (x - start_x) * frac)),
+            y=int(round(start_y + (y - start_y) * frac)),
             delay=0.03,
         ))
     return actions

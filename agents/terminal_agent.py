@@ -326,7 +326,8 @@ class TerminalAgent(BaseAgent):
         For multi-line scripts write a ``.py`` file first using
         ``echo``/``cat`` and then ``python3 <file>``.
         """
-        # Escape single quotes in code
-        safe_code = code.replace("'", r"'\''")
-        cmd = f"python3 -c '{safe_code}'"
+        # Use double-quoted argument to avoid single-quote escaping issues.
+        # Escape only double-quotes and backslashes inside the code string.
+        safe_code = code.replace("\\", "\\\\").replace('"', '\\"')
+        cmd = f'python3 -c "{safe_code}"'
         return await self.run_and_read(cmd, timeout=timeout)

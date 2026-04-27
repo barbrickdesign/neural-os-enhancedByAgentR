@@ -152,8 +152,11 @@ class BaseAgent:
 
     async def mouse_move(self, x: int, y: int, steps: int = 1) -> Optional[Image.Image]:
         """Move the cursor to *(x, y)*."""
+        start_x, start_y = self._current_x, self._current_y
         self._current_x, self._current_y = x, y
-        return await self.execute_actions(move_to(x, y, steps=steps))
+        return await self.execute_actions(
+            move_to(x, y, steps=steps, start_x=start_x, start_y=start_y)
+        )
 
     async def left_click(self, x: int, y: int) -> Optional[Image.Image]:
         """Move to *(x, y)* and left-click."""

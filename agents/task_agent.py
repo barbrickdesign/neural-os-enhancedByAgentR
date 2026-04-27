@@ -328,12 +328,13 @@ class TaskAgent(TerminalAgent):
 
     async def write_file(self, path: str, content: str) -> None:
         """
-        Write *content* to *path* inside the NeuralOS virtual machine using
-        a ``printf`` heredoc so that newlines are handled correctly.
+        Write *content* to *path* inside the NeuralOS virtual machine.
+
+        Uses base64 encoding to sidestep all shell-quoting issues.
         """
-        # Escape special characters for the shell
-        safe_content = content.replace("\\", "\\\\").replace("'", r"'\''")
-        cmd = f"printf '%s' '{safe_content}' > {path}"
+        import base64 as _b64
+        encoded = _b64.b64encode(content.encode()).decode()
+        cmd = f"echo {encoded} | base64 -d > {path}"
         await self.run_command(cmd)
 
     async def read_file(self, path: str) -> str:
@@ -387,9 +388,11 @@ class TaskAgent(TerminalAgent):
 
                 if save_results:
                     try:
-                        json_line = json.dumps(result.as_dict()).replace("'", r"'\''")
+                        import base64 as _b64
+                        json_line = json.dumps(result.as_dict())
+                        encoded = _b64.b64encode(json_line.encode()).decode()
                         await self.run_command(
-                            f"echo '{json_line}' >> /tmp/task_results.jsonl",
+                            f"echo {encoded} | base64 -d >> /tmp/task_results.jsonl",
                             timeout=5.0,
                         )
                     except Exception as exc:
